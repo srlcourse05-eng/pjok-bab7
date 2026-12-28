@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S.R.L Course - PJOK Kelas 5 BAB 7</title><style>
+:root{--blue:#1d5fd1;--blue-d:#123f8f;--blue-l:#e6f0ff;--green:#14935a;--green-l:#e3f7ec;--org:#ff9f1c;--yel:#ffd23f;--red:#d63a3a;--red-l:#fdeaea;--ink:#17253d;--mut:#54637d;--line:#dbe4f2;--sh:0 8px 22px rgba(23,55,110,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.6;font-size:16.5px;overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+svg{display:block;max-width:100%}
+h1,h2,h3,h4{line-height:1.25}
+h2{font-size:1.4rem;color:var(--blue-d);margin-bottom:10px}
+h3{font-size:1.14rem;color:var(--blue-d);margin:4px 0 8px}
+p{margin-bottom:10px}
+ul,ol{padding-left:22px;margin-bottom:10px}
+li{margin-bottom:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--blue-d);line-height:1.15;min-width:0}
+.logo{background:linear-gradient(140deg,#0c1d40,#173a7a);border-radius:14px;padding:5px 7px;flex:none;box-shadow:var(--sh)}
+.logo img{display:block;width:70px;height:auto}
+.brand small{display:block;font-weight:700;color:var(--mut);font-size:.72rem}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;background:var(--blue);color:#fff;min-height:46px;box-shadow:0 4px 0 var(--blue-d);transition:transform .12s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #0c6a40}
+.btn.org{background:var(--org);color:#3b2400;box-shadow:0 4px 0 #c97400}
+.btn.ghost{background:#fff;color:var(--blue-d);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{padding:7px 13px;min-height:40px;font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{justify-content:center;text-align:center}
+.between{justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;min-height:42px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:16px}
+.tag{display:inline-block;background:var(--yel);color:#4a3500;border-radius:999px;padding:3px 13px;font-weight:800;font-size:.8rem}
+.tip{background:var(--green-l);border-left:6px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0}
+.warn{background:#fff4df;border-left:6px solid var(--org);border-radius:12px;padding:12px 14px;margin:10px 0}
+.info{background:var(--blue-l);border-radius:12px;padding:12px 14px;margin:10px 0}
+/* cover */
+.cover{min-height:100vh;background:linear-gradient(180deg,#dcefff 0%,#eefaf2 60%,#fff 100%);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.cover-top{padding:14px;max-width:980px;width:100%;margin:0 auto;position:relative;z-index:2}
+.cover-main{flex:1;max-width:980px;margin:0 auto;padding:4px 16px 12px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center;width:100%;position:relative;z-index:2}
+.cover h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--blue-d);margin:12px 0}
+.cover .art{border-radius:26px;overflow:hidden;box-shadow:var(--sh);border:6px solid #fff;background:#fff;min-width:0}
+.cover .btn{font-size:1.15rem;padding:15px 34px}
+.maker{text-align:center;padding:14px;font-size:.9rem;color:var(--mut);position:relative;z-index:2}
+.maker b{display:block;color:var(--ink);font-size:1rem}
+.note{position:absolute;color:var(--blue);opacity:.18;animation:float 6s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+/* home */
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#4fd08c);transition:width .5s}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.meet{display:flex;flex-direction:column;margin:0}
+.meet .thumb{border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--blue-l)}
+.meet p{color:var(--mut);font-size:.95rem;flex:1}
+.done{color:var(--green);font-weight:800}
+/* sections */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.steps button{flex:none;border:0;background:var(--blue-l);color:var(--blue-d);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.86rem;min-height:40px}
+.steps button.on{background:var(--blue);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{border-radius:18px;overflow:hidden;background:#eaf4ff;border:1px solid var(--line)}
+.stage svg{width:100%;height:auto}
+.fig{margin:8px 0 12px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#eaf4ff}
+.fig svg{width:100%;height:auto}
+.fig figcaption{font-size:.86rem;text-align:center;padding:6px 8px;background:#fff;color:var(--mut)}
+.seq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.seq .fig{margin:0}
+.counts{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.counts span{flex:1;max-width:46px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--blue-l);font-weight:800;color:var(--blue-d);transition:.15s}
+.counts span.on{background:var(--org);color:#3b2400;transform:scale(1.18)}
+.desc{background:var(--blue-l);border-radius:14px;padding:12px 14px;min-height:92px;margin:10px 0}
+.desc b{color:var(--blue-d)}
+.opt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;margin-bottom:9px;min-height:50px}
+.opt b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue-l);display:grid;place-items:center;color:var(--blue-d)}
+.opt.sel{border-color:var(--blue);background:var(--blue-l)}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.no{border-color:var(--red);background:var(--red-l)}
+.opt:disabled{opacity:1;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}
+.dots span,.dots button{width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:800;border:0}
+.dots .cur{box-shadow:0 0 0 3px var(--org)}
+.dots .ok{background:var(--green);color:#fff}
+.dots .no{background:var(--red);color:#fff}
+.dots .fill{background:var(--blue);color:#fff}
+.score{font-size:4rem;font-weight:900;color:var(--blue);line-height:1}
+.input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+.sort{list-style:none;padding:0}
+.sort li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 8px;background:#fff;margin-bottom:8px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.sort li.drag{border-color:var(--org);box-shadow:var(--sh);background:#fffaf0}
+.sort li.ok{border-color:var(--green);background:var(--green-l)}
+.sort li.no{border-color:var(--red);background:var(--red-l)}
+.sort .nm{flex:1;font-weight:700;line-height:1.3;min-width:0}
+.sort .mini{width:58px;flex:none;pointer-events:none}
+.sort .ar{border:0;background:var(--blue-l);border-radius:8px;width:36px;height:36px;flex:none;touch-action:manipulation}
+.modal{position:fixed;inset:0;background:rgba(10,25,55,.55);display:grid;place-items:center;z-index:50;padding:18px}
+.modal .card{max-width:380px;margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+@media(max-width:720px){
+.cover-main{grid-template-columns:minmax(0,1fr);text-align:center}
+.grid2,.split{grid-template-columns:minmax(0,1fr)}
+body{font-size:16px}
+.card{padding:14px}
+.logo img{width:58px}
+}
+@media(prefers-reduced-motion:reduce){.fade,.note{animation:none}}
+.sim{display:flex;flex-direction:column;gap:6px;height:calc(100vh - 84px);height:calc(100dvh - 84px);max-height:720px;min-height:360px;scroll-margin-top:80px}.sim svg{flex:1;min-height:0;height:0;background:#dff5ff}.sim .box{margin:0;padding:8px 12px;line-height:1.35;min-height:3.6em}.sim .row{gap:6px}.sim .btn,.sim .chip,.sim select{min-height:36px;padding:5px 10px;font-size:.85rem;margin:0}.sim label{font-size:.85rem}.box{display:block;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--sh);background:#fff}.warn{background:#fff6dd}textarea,select{font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sk1" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe0c2"/><stop offset=".6" stop-color="#f4bd91"/><stop offset="1" stop-color="#d9935f"/></radialGradient>
+<radialGradient id="sk2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffd6b0"/><stop offset=".6" stop-color="#e8ab78"/><stop offset="1" stop-color="#c4804d"/></radialGradient>
+<radialGradient id="sk3" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e9b58a"/><stop offset=".6" stop-color="#c98a5c"/><stop offset="1" stop-color="#a0653c"/></radialGradient>
+<linearGradient id="sBlue" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#62a8ff"/><stop offset=".55" stop-color="#2a72e0"/><stop offset="1" stop-color="#1748a0"/></linearGradient>
+<linearGradient id="sGreen" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#57d695"/><stop offset=".55" stop-color="#1fa567"/><stop offset="1" stop-color="#0d6e43"/></linearGradient>
+<linearGradient id="sOrange" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ffc35c"/><stop offset=".55" stop-color="#f99015"/><stop offset="1" stop-color="#c2630a"/></linearGradient>
+<linearGradient id="sRed" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ff8177"/><stop offset=".55" stop-color="#e2473f"/><stop offset="1" stop-color="#a62522"/></linearGradient>
+<linearGradient id="pNavy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a5486"/><stop offset="1" stop-color="#17284a"/></linearGradient>
+<linearGradient id="pTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7d8c"/><stop offset="1" stop-color="#12424d"/></linearGradient>
+<linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aab7cc"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#f1f8ff"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a566"/><stop offset="1" stop-color="#f2cf98"/></linearGradient>
+</defs></svg><div id="app"></div><script>const LOGO="data:image/jpeg;base64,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";
+const CH = {
+  budi:{skin:'sk1',shirt:'sBlue',pants:'pNavy',hair:'#2b1d17',type:'boy'},
+  sari:{skin:'sk2',shirt:'sGreen',pants:'pNavy',hair:'#3a2318',type:'tail'},
+  rani:{skin:'sk1',shirt:'sOrange',pants:'pTeal',hair:'#2456a8',type:'hijab'},
+  doni:{skin:'sk3',shirt:'sRed',pants:'pTeal',hair:'#1c1512',type:'boy'}
+};
+/* lengan: [keluar, naik, maju] diukur dari bahu */
+const A = {
+  down:[7,-50,3], waist:[-3,-33,7], front:[3,-2,50], back:[9,-40,-30],
+  side:[50,0,2], up:[11,49,4], cross:[-29,-6,37], crossLow:[-23,-30,31],
+  chest:[-8,-10,26], vee:[30,39,6], low:[31,-39,4]
+};
+function P0(o){return Object.assign({rf:[-11,0,0],lf:[11,0,0],w:.5,dy:0,ra:A.down,la:A.down,lean:0},o||{});}
+
+const lerp=(a,b,t)=>a+(b-a)*t;
+const vl=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
+function slerpArm(a,b,t){
+  const la=Math.hypot(...a),lb=Math.hypot(...b);
+  const u=a.map(v=>v/la),v=b.map(x=>x/lb);
+  let d=Math.max(-1,Math.min(1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2]));
+  const th=Math.acos(d),l=lerp(la,lb,t);
+  if(th<.01||th>3.1) return vl(a,b,t);
+  const s=Math.sin(th),p=Math.sin((1-t)*th)/s,q=Math.sin(t*th)/s;
+  return u.map((x,i)=>(x*p+v[i]*q)*l);
+}
+function mix3(a,b,t){
+  const arc=(p,q)=>{const m=vl(p,q,t); if(Math.hypot(q[0]-p[0],q[2]-p[2])>3) m[1]+=Math.sin(Math.PI*t)*8; return m;};
+  return {rf:arc(a.rf,b.rf),lf:arc(a.lf,b.lf),w:lerp(a.w,b.w,t),dy:lerp(a.dy,b.dy,t),
+    ra:slerpArm(a.ra,b.ra,t),la:slerpArm(a.la,b.la,t),lean:lerp(a.lean,b.lean,t)};
+}
+/* IK dua ruas: panjang tulang tetap sehingga anggota tubuh tidak pernah terlepas */
+function ik(root,target,l1,l2,pole){
+  const d=[target[0]-root[0],target[1]-root[1],target[2]-root[2]];
+  let len=Math.hypot(...d)||.001; const u=d.map(v=>v/len);
+  len=Math.min(l1+l2-.05,Math.max(Math.abs(l1-l2)+2,len));
+  const end=root.map((v,i)=>v+u[i]*len);
+  const a=(l1*l1-l2*l2+len*len)/(2*len), h=Math.sqrt(Math.max(0,l1*l1-a*a));
+  const dot=pole[0]*u[0]+pole[1]*u[1]+pole[2]*u[2];
+  let n=pole.map((v,i)=>v-dot*u[i]); const nl=Math.hypot(...n)||1; n=n.map(v=>v/nl);
+  return {mid:root.map((v,i)=>v+u[i]*a+n[i]*h),end};
+}
+function skeleton(p){
+  const px=lerp(p.rf[0],p.lf[0],p.w), pz=lerp(p.rf[2],p.lf[2],p.w);
+  let hy=86+p.dy;
+  [[p.rf,-9],[p.lf,9]].forEach(([f,off])=>{
+    if(f[1]<3){const h=Math.hypot(f[0]-(px+off),f[2]-pz); if(h<70) hy=Math.min(hy,7+f[1]+Math.sqrt(79.6*79.6-h*h));}
+  });
+  const sk={pelvis:[px,hy,pz]};
+  sk.chest=[px+p.lean*.55,hy+47,pz];
+  sk.head=[px+p.lean*.85,hy+76,pz+1];
+  [['r',-1,p.rf,p.ra],['l',1,p.lf,p.la]].forEach(([k,s,f,a])=>{
+    const hip=[px+s*8.5,hy,pz];
+    const leg=ik(hip,[f[0],7+f[1],f[2]],40,40,[s*.08,0,1]);
+    const sh=[sk.chest[0]+s*18,sk.chest[1]-3,pz];
+    const arm=ik(sh,[sh[0]+s*a[0],sh[1]+a[1],sh[2]+a[2]],27,25,[s*1,-.35,-.6]);
+    sk[k]={hip,knee:leg.mid,ankle:leg.end,sh,elbow:arm.mid,hand:arm.end};
+  });
+  return sk;
+}
+const R1=n=>Math.round(n*10)/10;
+function proj(v,view){
+  const c=Math.cos(view.yaw),s=Math.sin(view.yaw);
+  const x=v[0]+(view.ox||0), z=v[2]+(view.oz||0);
+  const X=x*c+z*s, Z=-x*s+z*c, k=view.scale*(1+Z/1100);
+  return {x:view.cx+X*k, y:view.floor-v[1]*k+Z*.3*view.scale, z:Z, k};
+}
+function capsule(a,ra,b,rb,fill,extra){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  ra*=a.k;rb*=b.k;
+  let out;
+  if(d<=Math.abs(ra-rb)+.3){const q=ra>rb?a:b,r=Math.max(ra,rb);out=`<circle cx="${R1(q.x)}" cy="${R1(q.y)}" r="${R1(r)}" fill="${fill}"/>`;}
+  else{
+    const th=Math.atan2(dy,dx),ph=Math.acos((ra-rb)/d);
+    const pt=(c,r,an)=>R1(c.x+r*Math.cos(an))+' '+R1(c.y+r*Math.sin(an));
+    const big1=ph<Math.PI/2?1:0, big2=ph<Math.PI/2?0:1;
+    out=`<path d="M${pt(a,ra,th+ph)}A${R1(ra)} ${R1(ra)} 0 ${big1} 1 ${pt(a,ra,th-ph)}L${pt(b,rb,th-ph)}A${R1(rb)} ${R1(rb)} 0 ${big2} 1 ${pt(b,rb,th+ph)}Z" fill="${fill}" stroke="rgba(20,20,45,.22)" stroke-width=".7"/>`;
+    out+=`<path d="M${R1(a.x-ra*.35)} ${R1(a.y)}L${R1(b.x-rb*.35)} ${R1(b.y)}" stroke="#fff" stroke-opacity=".2" stroke-width="${R1(Math.min(ra,rb)*.55)}" stroke-linecap="round" fill="none"/>`;
+  }
+  return out+(extra||'');
+}
+function drawHead(c,ch,view){
+  const x=c.x,y=c.y,R=20*c.k,s=Math.sin(view.yaw),co=Math.cos(view.yaw),sk=`url(#${ch.skin})`;
+  const F=n=>R1(n);
+  let h='';
+  if(ch.type==='tail') h+=`<ellipse cx="${F(x-s*R*1.05+co*R*.95)}" cy="${F(y+R*.35)}" rx="${F(R*.38)}" ry="${F(R*.75)}" fill="${ch.hair}" transform="rotate(${F(-22*co)} ${F(x-s*R*1.05+co*R*.95)} ${F(y+R*.35)})"/><circle cx="${F(x-s*R*.92+co*R*.8)}" cy="${F(y-R*.2)}" r="${F(R*.18)}" fill="#ff9f1c"/>`;
+  if(ch.type==='hijab'){
+    h+=`<path d="M${F(x-R*1.1)} ${F(y)}Q${F(x-R*1.4)} ${F(y+R*1.55)} ${F(x-R*.75)} ${F(y+R*1.7)}Q${F(x)} ${F(y+R*2)} ${F(x+R*.75)} ${F(y+R*1.7)}Q${F(x+R*1.4)} ${F(y+R*1.55)} ${F(x+R*1.1)} ${F(y)}Z" fill="${ch.hair}"/>`;
+    h+=`<circle cx="${F(x)}" cy="${F(y)}" r="${F(R*1.13)}" fill="${ch.hair}"/><circle cx="${F(x-R*.3)}" cy="${F(y-R*.45)}" r="${F(R*.6)}" fill="#fff" opacity=".12"/>`;
+  }else{
+    h+=`<circle cx="${F(x)}" cy="${F(y-R*.04)}" r="${F(R*1.07)}" fill="${ch.hair}"/>`;
+    [-1.55,1.55].forEach(a=>{const an=a+view.yaw; if(Math.cos(an)>-.25) h+=`<ellipse cx="${F(x+Math.sin(an)*R*.99)}" cy="${F(y+R*.14)}" rx="${F(R*.17)}" ry="${F(R*.23)}" fill="${sk}"/>`;});
+  }
+  if(co>-.35){
+    const fx=x+s*R*.27, rx=R*(.9-.17*Math.abs(s)), hj=ch.type==='hijab';
+    h+=`<ellipse cx="${F(fx)}" cy="${F(y+R*(hj?.1:.13))}" rx="${F(hj?rx*.9:rx)}" ry="${F(R*(hj?.82:.85))}" fill="${sk}"/>`;
+    if(ch.type==='boy') h+=`<path d="M${F(fx-rx*1.03)} ${F(y)}Q${F(fx-rx*.8)} ${F(y-R*1.02)} ${F(fx)} ${F(y-R*.94)}Q${F(fx+rx*.85)} ${F(y-R*.95)} ${F(fx+rx*1.03)} ${F(y)}Q${F(fx+rx*.55)} ${F(y-R*.55)} ${F(fx+rx*.15)} ${F(y-R*.43)}Q${F(fx+rx*.2)} ${F(y-R*.62)} ${F(fx+rx*.05)} ${F(y-R*.64)}Q${F(fx-rx*.4)} ${F(y-R*.3)} ${F(fx-rx*1.03)} ${F(y)}Z" fill="${ch.hair}"/>`;
+    if(ch.type==='tail') h+=`<path d="M${F(fx-rx*1.03)} ${F(y+R*.12)}Q${F(fx-rx*.95)} ${F(y-R)} ${F(fx)} ${F(y-R*.95)}Q${F(fx+rx*.95)} ${F(y-R)} ${F(fx+rx*1.03)} ${F(y+R*.12)}Q${F(fx+rx*.6)} ${F(y-R*.6)} ${F(fx-rx*.2)} ${F(y-R*.45)}Q${F(fx-rx*.7)} ${F(y-R*.3)} ${F(fx-rx*1.03)} ${F(y+R*.12)}Z" fill="${ch.hair}"/>`;
+    const on=(a,fn)=>{const an=a+view.yaw,q=Math.cos(an); if(q>.18) h+=fn(x+Math.sin(an)*R*.9,q);};
+    [-.4,.4].forEach(a=>on(a,(ex,q)=>`<ellipse cx="${F(ex)}" cy="${F(y+R*.08)}" rx="${F(R*.15*q)}" ry="${F(R*.19)}" fill="#fff"/><ellipse cx="${F(ex)}" cy="${F(y+R*.11)}" rx="${F(R*.105*q)}" ry="${F(R*.14)}" fill="#2a1a12"/><circle cx="${F(ex+R*.035)}" cy="${F(y+R*.05)}" r="${F(R*.045)}" fill="#fff"/><path d="M${F(ex-R*.14*q)} ${F(y-R*.2)}q${F(R*.14*q)} ${F(-R*.1)} ${F(R*.28*q)} 0" stroke="#3a2318" stroke-width="${F(R*.07)}" fill="none" stroke-linecap="round"/>`));
+    [-.66,.66].forEach(a=>on(a,(ex,q)=>`<ellipse cx="${F(ex)}" cy="${F(y+R*.38)}" rx="${F(R*.15*q)}" ry="${F(R*.09)}" fill="#ff7b7b" opacity=".4"/>`));
+    on(0,(ex,q)=>`<ellipse cx="${F(ex+s*R*.1)}" cy="${F(y+R*.3)}" rx="${F(R*.07)}" ry="${F(R*.055)}" fill="#c97b55" opacity=".75"/><path d="M${F(ex-R*.22*q)} ${F(y+R*.47)}Q${F(ex)} ${F(y+R*.75)} ${F(ex+R*.22*q)} ${F(y+R*.47)}Z" fill="#8f2f35"/>`);
+  }
+  return h;
+}
+function figure(p,ch,view){
+  const sk=skeleton(p),Q=v=>proj(v,view),parts=[];
+  const shoeLift=v=>[v[0],v[1]-3,v[2]+11];
+  const legs=['r','l'].map(k=>{
+    const L=sk[k],h=Q(L.hip),kn=Q(L.knee),an=Q(L.ankle),heel=Q([L.ankle[0],L.ankle[1]-3,L.ankle[2]-2]),toe=Q(shoeLift(L.ankle));
+    let s=capsule(h,9,kn,6.6,`url(#${ch.pants})`)+capsule(kn,6.6,an,4.8,`url(#${ch.pants})`);
+    s+=`<path d="M${R1(h.x)} ${R1(h.y)}L${R1(kn.x)} ${R1(kn.y)}L${R1(an.x)} ${R1(an.y)}" stroke="#fff" stroke-width="${R1(1.3*h.k)}" fill="none" opacity=".55"/>`;
+    s+=capsule(heel,5.6,toe,5,'url(#shoe)')+`<path d="M${R1(heel.x)} ${R1(heel.y+4*heel.k)}L${R1(toe.x)} ${R1(toe.y+3.6*toe.k)}" stroke="#d63a3a" stroke-width="${R1(2.2*toe.k)}" stroke-linecap="round"/>`;
+    return {z:an.z+kn.z,s};
+  }).sort((a,b)=>a.z-b.z);
+  const c=Math.abs(Math.cos(view.yaw)),s=Math.abs(Math.sin(view.yaw));
+  const T=Q([sk.chest[0],sk.chest[1],sk.chest[2]]),B=Q(sk.pelvis);
+  const wt=Math.hypot(20*c,12*s)*T.k,wb=Math.hypot(15*c,11*s)*B.k,f=R1;
+  let torso=`<path d="M${f(T.x-wt*.45)} ${f(T.y-5*T.k)}Q${f(T.x-wt*1.05)} ${f(T.y-3*T.k)} ${f(T.x-wt)} ${f(T.y+9*T.k)}L${f(B.x-wb)} ${f(B.y-2)}Q${f(B.x)} ${f(B.y+4*B.k)} ${f(B.x+wb)} ${f(B.y-2)}L${f(T.x+wt)} ${f(T.y+9*T.k)}Q${f(T.x+wt*1.05)} ${f(T.y-3*T.k)} ${f(T.x+wt*.45)} ${f(T.y-5*T.k)}Z" fill="url(#${ch.shirt})" stroke="rgba(20,20,45,.25)" stroke-width=".8"/>`;
+  torso+=`<path d="M${f(B.x-wb)} ${f(B.y-7*B.k)}Q${f(B.x)} ${f(B.y-3*B.k)} ${f(B.x+wb)} ${f(B.y-7*B.k)}L${f(B.x+wb*.98)} ${f(B.y+5*B.k)}Q${f(B.x)} ${f(B.y+13*B.k)} ${f(B.x-wb*.98)} ${f(B.y+5*B.k)}Z" fill="url(#${ch.pants})"/>`;
+  if(Math.cos(view.yaw)>.3){
+    const mx=(T.x+B.x)/2+Math.sin(view.yaw)*9*T.k;
+    torso+=`<path d="M${f(T.x-7*T.k*c)} ${f(T.y-5*T.k)}L${f(T.x+Math.sin(view.yaw)*5)} ${f(T.y+5*T.k)}L${f(T.x+7*T.k*c)} ${f(T.y-5*T.k)}" stroke="#fff" stroke-width="${f(2.6*T.k)}" fill="none"/><circle cx="${f(mx+6*T.k*c)}" cy="${f(T.y+15*T.k)}" r="${f(4.6*T.k)}" fill="#fff"/><text x="${f(mx+6*T.k*c)}" y="${f(T.y+17.5*T.k)}" font-size="${f(7*T.k)}" font-weight="800" text-anchor="middle" fill="#17253d">5</text>`;
+  }
+  const neck=capsule(Q([sk.chest[0],sk.chest[1]+1,sk.chest[2]]),5,Q([sk.head[0],sk.head[1]-15,sk.head[2]]),5,`url(#${ch.skin})`);
+  parts.push({z:B.z,s:neck+torso});
+  const H=Q(sk.head);
+  parts.push({z:B.z+2,s:drawHead(H,ch,view)});
+  ['r','l'].forEach(k=>{
+    const L=sk[k],a=Q(L.sh),e=Q(L.elbow),h=Q(L.hand),long=ch.type==='hijab',skin=`url(#${ch.skin})`,sh=`url(#${ch.shirt})`;
+    let g;
+    if(long) g=capsule(a,6.4,e,5,sh)+capsule(e,5,h,3.8,sh);
+    else g=capsule(a,5,e,4.3,skin)+capsule(e,4.3,h,3.3,skin)+capsule(a,6.8,{x:lerp(a.x,e.x,.55),y:lerp(a.y,e.y,.55),k:a.k},5.8,sh);
+    g+=`<circle cx="${R1(h.x)}" cy="${R1(h.y)}" r="${R1(5*h.k)}" fill="${skin}" stroke="rgba(20,20,45,.22)" stroke-width=".7"/>`;
+    const z=(e.z+h.z)/2;
+    parts.push({z:B.z+(z-B.z>-3?Math.max(z-B.z,4):z-B.z),s:g});
+  });
+  parts.sort((a,b)=>a.z-b.z);
+  const shadow=[p.rf,p.lf].map(ft=>{const q=Q([ft[0],0,ft[2]+4]);return `<ellipse cx="${R1(q.x)}" cy="${R1(q.y+2)}" rx="${R1(15*q.k)}" ry="${R1(5*q.k)}" fill="#0b2550" opacity="${ft[1]>3?.12:.25}"/>`;}).join('');
+  const b0=Q([sk.pelvis[0],0,sk.pelvis[2]]);
+  return `<ellipse cx="${R1(b0.x)}" cy="${R1(b0.y+2)}" rx="${R1(32*b0.k)}" ry="${R1(9*b0.k)}" fill="#0b2550" opacity=".13"/>`+shadow+legs.map(l=>l.s).join('')+parts.map(q=>q.s).join('');
+}
+const $=s=>document.querySelector(s),KEY='srl_pjok_b7';
+let P={done:{},sk:{},sum:null};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const L=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const B=(t,f,c='')=>`<button class="btn ${c}" onclick="${f}">${t}</button>`;
+const PT=[
+{t:'Pengenalan Air, Keselamatan, dan Pernapasan',
+w:[['Mengapa tidak boleh melompat sebelum tahu kedalaman kolam?','Pikirkan yang terjadi bila air terlalu dangkal: kepala atau kaki bisa membentur dasar.'],['Temanmu berlari di tepi kolam yang basah. Apa yang mungkin terjadi?','Lantai basah itu licin, sehingga pelari mudah terpeleset.'],['Mengapa perenang perlu mengatur napas?','Kita tidak bisa bernapas di dalam air, jadi udara diambil saat mulut di atas air.']],
+g:['Mengenal aktivitas air dan manfaatnya','Mengenali bagian kolam dan perlengkapan','Menerapkan aturan keselamatan','Memahami cara bernapas saat berenang'],
+m:[['Aktivitas air dan manfaatnya',['Permainan dan olahraga yang dilakukan di air, misalnya berjalan di air dan berenang.','Melatih jantung, paru-paru, otot, keseimbangan, dan membuat gembira.']],['Kolam dan fungsinya',['Area dangkal: tempat pemula belajar. Area dalam: hanya untuk yang mampu dan diawasi.','Tangga: jalan masuk dan keluar. Tali lintasan: pembatas jalur. Tepi kolam: tempat berpegangan.','Perlengkapan: pakaian renang, kacamata, penutup kepala, papan pelampung, pelampung.']],['Aturan keselamatan',['Sebelum: minta izin, cek kedalaman, pemanasan agar otot siap dan tidak mudah kram, bilas badan.','Selama: jangan sendirian, berlari, mendorong, atau melompat tanpa izin. Berhenti bila lelah.','Sesudah: naik lewat tangga, bilas, keringkan badan, minum.','Darurat: segera panggil guru atau petugas. Jangan menolong sendiri dengan masuk ke air.']],['Pernapasan',['Hirup udara lewat mulut saat wajah di atas air.','Embuskan perlahan di dalam air lewat hidung atau mulut sampai keluar gelembung.','Latihan santai berulang di area dangkal dengan pengawasan. Bukan lomba menahan napas.']]],
+s:['Berdiri tenang di area dangkal','Hirup udara lewat mulut','Masukkan wajah ke air','Embuskan perlahan: muncul gelembung','Angkat wajah dan bernapas lagi'],
+r:'Aktivitas air menyehatkan jika dilakukan aman: diawasi, tidak sendirian, pemanasan, hirup lewat mulut, embuskan di air.'},
+{t:'Meluncur dan Gerakan Tungkai Gaya Dada',
+w:[['Mana lebih mudah melaju: tubuh lurus atau tubuh tertekuk?','Tubuh lurus lebih sedikit ditahan air sehingga melaju lebih jauh.'],['Jika kepala terlalu terangkat saat meluncur, apa yang terjadi pada kaki?','Pinggul dan kaki cenderung turun sehingga hambatan bertambah.'],['Mengapa kaki tidak hanya digerakkan naik turun pada gaya dada?','Gaya dada memakai tendangan menyamping dan ke belakang untuk mendorong air.']],
+g:['Menjelaskan posisi meluncur','Mengurutkan gerakan tungkai gaya dada','Mengenali kesalahan umum'],
+m:[['Meluncur',['Bergerak maju di permukaan air setelah mendorong dinding atau dasar kolam. Melatih keseimbangan dan posisi lurus.','Awal: punggung dekat dinding, satu kaki menempel dinding, kedua lengan lurus ke depan.','Kepala di antara lengan, wajah ke bawah, badan dan kaki lurus, lalu dorong dengan kaki.']],['Tungkai gaya dada',['Gerak kaki untuk mendorong tubuh maju. Awal: kedua kaki lurus dan rapat.','Tekuk lutut, tarik tumit mendekati pantat.','Putar telapak kaki ke luar, buka, lalu tendang ke luar dan belakang.','Rapatkan kembali sampai lurus, lalu meluncur.']],['Kesalahan umum',['Lutut dibuka terlalu lebar atau ditarik ke bawah perut.','Kedua kaki tidak bergerak bersamaan.','Ujung kaki tetap runcing saat menendang.']]],
+s:['Kedua kaki lurus dan rapat','Tekuk lutut, tumit ke arah pantat ↑','Buka kaki, tendang ke luar dan belakang ↙','Rapatkan kedua kaki, lalu meluncur →'],
+r:'Meluncur memerlukan tubuh lurus. Tungkai gaya dada: lurus, tekuk, tendang, rapatkan.'},
+{t:'Gerakan Lengan dan Pengambilan Napas',
+w:[['Saat menarik air, ke arah mana tubuhmu terdorong?','Air ditekan ke belakang sehingga tubuh terbantu maju.'],['Kapan mulut paling mudah keluar dari air?','Saat tarikan lengan mengangkat tubuh bagian atas.'],['Apa akibatnya bila mengambil napas saat tangan lurus di depan?','Kepala sulit terangkat dan tubuh mudah tenggelam di bagian belakang.']],
+g:['Menjelaskan fungsi gerak lengan','Mengurutkan gerak lengan','Menentukan waktu mengambil napas'],
+m:[['Gerakan lengan',['Fungsinya membantu mendorong tubuh dan mengangkat kepala untuk bernapas.','Awal: kedua tangan lurus ke depan, telapak menghadap ke bawah.','Buka lengan ke samping, tarik air, tekuk siku, bawa tangan ke dekat dada.','Luruskan kembali kedua tangan ke depan.']],['Pengambilan napas',['Ambil napas lewat mulut saat kepala terangkat ketika lengan menarik air.','Wajah kembali masuk ke air saat lengan diluruskan ke depan, lalu embuskan.']],['Kesalahan umum',['Tarikan sampai ke pinggul.','Kepala diangkat terlalu tinggi.','Napas diambil terlambat atau lengan tidak bersamaan.']]],
+s:['Kedua tangan lurus ke depan','Buka lengan ke samping','Tarik air ke arah dada','Kepala terangkat, ambil napas','Luruskan tangan ke depan','Wajah kembali ke dalam air'],
+r:'Lengan: buka, tarik, rapat ke dada, luruskan. Napas diambil saat tarikan.'},
+{t:'Koordinasi Renang Gaya Dada Jarak Pendek',
+w:[['Apakah lengan dan kaki sebaiknya mendorong bersamaan? Prediksikan.','Bergantian: lengan menarik dulu, lalu kaki menendang, agar laju berkelanjutan.'],['Mengapa ada jeda meluncur?','Meluncur memanfaatkan dorongan tendangan dan menghemat tenaga.'],['Kamu lelah di tengah latihan. Apa keputusanmu?','Berhenti, berpegangan di tepi, dan beri tahu guru.']],
+g:['Mengurutkan koordinasi gaya dada','Menghubungkan lengan, kaki, dan napas','Mengevaluasi gerakan dan menjaga keselamatan'],
+m:[['Koordinasi',['Kerja sama lengan, kaki, dan napas secara berurutan.','Meluncur → tarik lengan dan ambil napas → kembalikan lengan ke depan → tendang → meluncur.','Saat meluncur, tubuh lurus, wajah di air. Kaki ditekuk saat lengan mulai kembali.']],['Latihan jarak pendek',['Coba beberapa meter di area dangkal, diawasi, tanpa mengejar kecepatan.','Evaluasi: tubuh lurus? napas tepat? kaki serempak? ada meluncur?']],['Kesalahan dan keselamatan',['Lengan dan kaki mendorong bersamaan, tidak meluncur, atau napas terburu-buru.','Jangan berlatih sendirian dan jangan memaksakan diri.']]],
+s:['Meluncur dengan tubuh lurus','Tarik lengan','Angkat kepala, ambil napas','Kembalikan lengan, tekuk kaki','Tendang ke luar dan belakang','Meluncur kembali'],
+r:'Luncur, tarik-napas, luruskan lengan, tendang, luncur. Utamakan keselamatan.'}];
+PT[0].m.push(['Pemanasan sebelum masuk air',['Jalan di tempat, putar lengan dan bahu, gerakkan pergelangan kaki, lalu regangkan badan.','Contoh aman: berjalan di tepi kolam. Contoh tidak aman: mendorong teman untuk bercanda.']]);
+PT[1].m.splice(1,0,['Posisi tubuh saat meluncur',['Telapak tangan bertumpuk atau berdampingan, siku lurus.','Kepala tidak mendongak, punggung rata, pinggul dekat permukaan, ujung kaki lurus.','Manfaat: melatih rasa mengapung dan menjadi dasar semua gaya renang.']]);
+PT[2].m.push(['Menggabungkan lengan dan napas',['Hitungan 1: buka lengan. Hitungan 2: tarik dan hirup udara. Hitungan 3: luruskan ke depan, wajah masuk air, embuskan.']]);
+PT[3].m.push(['Cara menilai gerakanmu',['Minta guru mengamati: posisi badan, urutan gerak, waktu bernapas, dan lama meluncur.','Perbaiki satu hal dulu, lalu coba lagi.']]);
+/* soal: pertanyaan|benar|pengecoh... */
+const Q=[
+`Tempat paling tepat bagi pemula belajar adalah|area dangkal dengan pengawasan|area dalam|dekat papan lompat|kolam tanpa petugas|Area dangkal memudahkan pemula berdiri.
+Udara dihirup lewat|mulut saat wajah di atas air|hidung di dalam air|mulut di dalam air|telinga|Hirup hanya saat mulut di atas air.
+Tujuan pemanasan adalah|menyiapkan otot|membuat lelah|mengeringkan badan|memperdalam kolam|Otot yang siap tidak mudah kram.
+Fungsi tangga kolam adalah|jalan masuk dan keluar|tempat melompat|pembatas lintasan|tempat berlari|Naik dan turun lebih aman lewat tangga.
+Boleh berenang sendirian jika sudah bisa.|Salah|Benar|Harus selalu ada pengawas.
+Temanmu tampak kesulitan di kolam. Tindakanmu|segera memanggil guru atau petugas|langsung melompat menolong|diam saja|merekamnya|Penolong terlatih harus dipanggil.
+Cara mengembuskan napas saat latihan adalah|perlahan di dalam air sampai keluar gelembung|sekuat tenaga sambil melompat|ditahan selama mungkin|sambil menelan air|Embusan perlahan membuat napas teratur.
+Alat yang menopang tangan saat melatih kaki adalah|papan pelampung|peluit|tali lintasan|kacamata renang|Papan pelampung membantu tubuh mengapung.
+Lantai tepi kolam yang basah aman untuk berlari.|Salah|Benar|Lantai basah licin.
+Sebelum masuk kolam, Beni belum pemanasan. Sebaiknya ia|pemanasan dulu bersama guru|langsung melompat|berenang di area dalam|menahan napas di tepi|Pemanasan menyiapkan otot.`,
+`Posisi tangan saat meluncur|lurus ke depan|di pinggang|terbuka lebar|di belakang punggung|Lengan lurus mengurangi hambatan.
+Saat meluncur, kepala berada|di antara kedua lengan|tegak jauh di atas air|menoleh ke belakang|di bawah dada|Kepala sejajar badan.
+Setelah menekuk lutut, kaki|membuka dan menendang ke luar-belakang|mengayuh seperti sepeda|diam|naik turun bergantian|Itulah dorongan gaya dada.
+Posisi akhir tendangan adalah|kedua kaki rapat dan lurus|lutut tetap tertekuk|kaki terbuka lebar|satu kaki di depan|Rapat lalu meluncur.
+Kedua kaki gaya dada bergerak bersamaan.|Benar|Salah|Gerak serempak dan simetris.
+Luncuran Dina pendek dan kakinya turun. Saran terbaik|turunkan wajah dan luruskan tubuh|angkat kepala lebih tinggi|tekuk badan|lompat dari tepi|Kepala terangkat membuat kaki turun.
+Sebelum meluncur, satu kaki diletakkan|menempel pada dinding kolam|di atas tepi kolam|menyilang di belakang|di atas papan|Kaki mendorong dinding.
+Gerakan setelah kedua kaki lurus dan rapat adalah|menekuk lutut|menendang ke depan|menyilangkan kaki|berdiri|Tumit ditarik ke arah pantat.
+Lutut ditarik jauh ke bawah perut akan menambah hambatan.|Benar|Salah|Tubuh tertahan air.
+Saat menendang, hanya kaki kanan Lala yang bergerak. Saran yang tepat|gerakkan kedua kaki bersamaan|percepat kaki kanan|diamkan kedua kaki selamanya|angkat kaki keluar air|Tendangan gaya dada serempak.`,
+`Napas diambil ketika|kepala terangkat saat lengan menarik|lengan lurus di depan|kaki menendang|sedang meluncur|Tarikan membantu kepala naik.
+Setelah membuka lengan, gerakan berikutnya|menarik air ke arah dada|tepuk tangan di atas kepala|menarik ke pinggul|berhenti|Tarikan berakhir di dekat dada.
+Saat lengan diluruskan, wajah|kembali masuk ke air|tetap tinggi|menoleh ke belakang|menghadap langit|Posisi lurus kembali.
+Siku ditekuk saat|menarik tangan ke arah dada|tangan lurus di depan|meluncur|berdiri di tepi|Siku menekuk pada akhir tarikan.
+Tarikan gaya dada harus sampai ke paha.|Salah|Benar|Cukup sampai sekitar dada.
+Rafi mengangkat kepala sangat tinggi dan kakinya turun. Perbaikannya|angkat secukupnya sampai mulut bisa bernapas|angkat lebih tinggi|tahan napas lebih lama|berhenti menggerakkan lengan|Angkat kepala secukupnya.
+Telapak tangan pada posisi awal menghadap|ke bawah|ke langit|ke wajah|ke belakang punggung|Posisi awal rata di permukaan.
+Fungsi tarikan lengan adalah|membantu maju dan mengangkat kepala|menghentikan tubuh|membuat tubuh tenggelam|menggantikan napas|Tarikan memberi dorongan.
+Kedua lengan bergerak bersamaan pada gaya dada.|Benar|Salah|Gerakannya simetris.
+Nia menelan air karena menghirup saat mulut masih di dalam air. Perbaikannya|hirup setelah mulut keluar dari air|hirup lewat hidung di dalam air|tidak bernapas|menoleh ke belakang|Udara diambil di atas air.`,
+`Urutan yang benar|tarik-napas, luruskan lengan, tendang, meluncur|tendang, tarik, meluncur, napas|meluncur, tendang bersama tarikan|napas, tendang, berhenti|Lengan lebih dulu, lalu kaki.
+Setelah tendangan kaki, perenang|meluncur|langsung berdiri|menyelam dalam|memutar badan|Luncuran memanfaatkan dorongan.
+Tendangan dilakukan ketika|lengan kembali lurus ke depan|lengan menarik|mengambil napas|belum masuk air|Kaki mendorong saat badan lurus.
+Jika lelah saat latihan, kamu harus|menepi dan memberi tahu guru|terus berenang cepat|diam di area dalam|lomba dengan teman|Jangan memaksakan diri.
+Meluncur membantu menghemat tenaga.|Benar|Salah|Tubuh tetap maju tanpa gerakan besar.
+Sari menarik lengan dan menendang serentak sehingga lajunya tersendat. Sarannya|tarik dulu, lalu tendang dan meluncur|gerakkan lebih cepat|jangan bernapas|angkat kaki keluar air|Koordinasi harus berurutan.
+Posisi tubuh saat meluncur setelah tendangan|lurus seperti garis|duduk|melengkung ke belakang|berdiri tegak|Tubuh lurus mengurangi hambatan.
+Kaki mulai ditekuk ketika|lengan mulai kembali ke depan|sedang meluncur jauh|di luar kolam|lengan belum bergerak sama sekali|Ini menyiapkan tendangan.
+Latihan renang jarak pendek boleh tanpa pengawasan.|Salah|Benar|Harus selalu diawasi.
+Gerakan Edo cepat tetapi tidak pernah meluncur sehingga mudah lelah. Sarannya|beri jeda meluncur setelah tendangan|percepat lagi|berhenti bernapas|pindah ke area dalam|Meluncur menghemat tenaga.`
+].map(b=>b.split('\n').map(l=>{const a=l.split('|');return{q:a[0],o:a.slice(1,-1),e:a.at(-1)}}));
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+/* ---- ilustrasi 3D bergerak ---- */
+const DEF='';let yaw=1.5,top_=0;
+const G=[5,2,81,8,-4,-74,0],O=[44,-8,68,8,-4,-74,4],T=[22,-22,50,8,-4,-74,16],N=[5,-14,54,9,-4,-72,28],R=[5,0,77,14,4,-32,6],K=[5,2,81,36,-8,-56,0],U=[5,2,81,8,-4,-74,24],D=[5,2,81,8,-4,-74,-4];
+const POSE=[[U,U,D,D,U],[G,R,K,G],[G,O,T,N,G,G],[G,T,N,R,K,G]];
+function swim(p,cx=200,cy=100,sc=1.55,ya=yaw,tp=top_){
+ const view={yaw:tp?1.5:ya,scale:sc,cx,floor:cy},Q=v=>tp?{x:cx+v[2]*sc,y:cy+v[0]*sc,z:v[1],k:sc}:proj(v,view),u=p[6],a=[];
+ const add=(A,ra,B,rb,f,bias=0)=>{const x=Q(A),y=Q(B);a.push({z:(x.z+y.z)/2+bias,s:capsule(x,ra,y,rb,f)})},sk='url(#sk1)';
+ for(const s of[-1,1]){
+  const hip=[s*8,-2,-10],sh=[s*14,u*.45,36];
+  const L=ik(hip,[s*p[3],p[4],p[5]],33,31,[s,-.5,.5]),A=ik(sh,[s*p[0],p[1],p[2]],23,23,[s,-.5,-.2]);
+  const short=hip.map((v,i)=>v+(L.mid[i]-v)*.55);
+  add(hip,8.5,L.mid,5.5,sk);add(L.mid,5.5,L.end,3.6,sk);add(L.end,3.8,[L.end[0]+s*2,L.end[1]-1,L.end[2]-11],2.4,sk);
+  add(hip,9.5,short,7.8,'url(#pNavy)',.3);
+  add(sh,6.5,A.mid,4.4,sk);add(A.mid,4.4,A.end,3,sk);add(A.end,3.8,[A.end[0],A.end[1],A.end[2]+7],2.6,sk);
+  add(sh,7.5,sh.map((v,i)=>v+(A.mid[i]-v)*.3),6.2,'url(#sOrange)',.3)}
+ add([0,-2,-11],11,[0,u*.15,10],10.5,'url(#pNavy)');add([0,u*.12,6],10.5,[0,u*.45,35],14,'url(#sOrange)',.2);
+ add([0,u*.45,38],5.5,[0,u*.7+3,50],5.5,sk);
+ const h=Q([0,u*.85+4,59]),r=16*h.k;
+ a.push({z:h.z+.5,s:tp?`<circle cx="${h.x}" cy="${h.y}" r="${r}" fill="#d63a3a"/><path d="M${h.x-r} ${h.y}H${h.x+r*.6}" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="${h.x}" cy="${h.y-r}" r="${r*.2}" fill="#f4bd91"/><circle cx="${h.x}" cy="${h.y+r}" r="${r*.2}" fill="#f4bd91"/>`:drawHead({x:h.x,y:h.y,k:h.k*.8},CH.budi,view)});
+ return a.sort((x,y)=>x.z-y.z).map(x=>x.s).join('')}
+const wave=(y,t)=>{let d=`M-60 ${y}`;for(let x=-60;x<460;x+=40)d+=`q10 -7 20 0t20 0`;return `<g transform="translate(${t/40%40} 0)"><path d="${d}V700H-60Z" fill="#1b83d6" opacity=".1"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3"/></g>`};
+const bubbles=(x,y,t)=>[0,1,2,3,4].map(i=>{const k=(t/900+i/5)%1;return `<circle cx="${x+Math.sin(k*9+i)*7}" cy="${y-k*45}" r="${2+k*4}" fill="#fff" opacity="${1-k}"/>`}).join('');
+function frame(p,t,o={}){const tp=o.tp??top_,ya=o.ya??yaw,b=Math.sin(t/450)*2,y=tp?120:o.y||125;
+ return `<rect y="-400" width="400" height="1100" fill="${tp?'#2a9bd8':'#dff5ff'}"/>${tp?'':`<rect y="${y-18}" width="400" height="700" fill="#a9e4f7"/>`}<path d="M0 222H400" stroke="#fff" stroke-width="6" stroke-dasharray="22 10" stroke-dashoffset="${t/35%32}"/>${swim(p,200,y+b,o.sc||1.55,ya,tp)}${tp?'':wave(y-18,t)}${p[6]<0?bubbles(200+Math.sin(ya)*110,y+12,t):''}`}
+const svg=(id,label)=>`<svg id="${id}" class="rot" viewBox="0 0 400 240" style="width:100%;border-radius:18px;touch-action:pan-y;cursor:grab" role="img" aria-label="${label}"></svg>`;
+const scene=()=>svg('sw','Perenang 3D, geser untuk memutar');
+const views=()=>`<div class="row center">${[['Samping',1.5,0],['Serong',.75,0],['Depan',0,0],['Atas',1.5,1]].map(v=>`<button class="chip" onclick="yaw=${v[1]};top_=${v[2]}">${v[0]}</button>`).join('')}</div>`;
+const hero=()=>svg('hero','Anak belajar berenang');
+const mini=i=>`<svg class="mini" data-i="${i}" viewBox="0 0 400 240" style="width:100%;max-width:360px;border-radius:18px"></svg>`;
+function loop(t){const e=$('#sw'),h=$('#hero');
+ if(e)e.innerHTML=frame(now||G,t);
+ if(h){const s=POSE[3],n=Math.floor(t/800)%5,k=t/800%1;h.innerHTML=frame(s[n].map((v,j)=>v+(s[n+1][j]-v)*k),t,{ya:1.2,tp:0,y:130,sc:1.8})}
+ document.querySelectorAll('.mini').forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const i=+m.dataset.i,s=POSE[i],n=Math.floor(t/1000)%(s.length-1),k=t/1000%1;m.innerHTML=frame(s[n].map((v,j)=>v+(s[n+1][j]-v)*k),t,{ya:1.5,tp:i==1?1:0,sc:1.45})});
+ requestAnimationFrame(loop)}
+let dx=null;addEventListener('pointerdown',e=>{if(e.target.closest('.rot'))dx=e.clientX});addEventListener('pointerup',()=>dx=null);addEventListener('pointercancel',()=>dx=null);
+addEventListener('pointermove',e=>{if(dx!=null){yaw+=(e.clientX-dx)*.012;top_=0;dx=e.clientX}});
+let cur,now,raf,timer,step=0,speed=1400;
+function go(i){const s=PT[cur].s;step=(i+s.length)%s.length;$('#cap').innerHTML=`<b>Tahap ${step+1}/${s.length}:</b> ${s[step]}`;
+ const from=now||G,to=POSE[cur][step],t0=performance.now();cancelAnimationFrame(raf);
+ const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/(speed*.75))),q=k*k*(3-2*k);now=from.map((v,j)=>v+(to[j]-v)*q);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stop(){clearInterval(timer);cancelAnimationFrame(raf)}
+function play(){clearInterval(timer);go(step+1);timer=setInterval(()=>go(step+1),speed)}
+/* ---- halaman ---- */
+const logo=()=>`<div class="top"><div class="top-in"><div class="brand"><span class="logo"><img src="${LOGO}" alt="Logo S.R.L Course"></span><span>S.R.L COURSE - BUKU DIGITAL<small>PJOK KELAS 5 SD · BAB 7</small></span></div>${B('Beranda','home()','ghost sm')}</div></div>`;
+const page=h=>{stop();$('#app').innerHTML=logo()+`<main class="wrap fade">${h}<p class="box warn"><b>SIMULASI DIGITAL BUKAN PENGGANTI PRAKTIK LANGSUNG. PRAKTIK AKTIVITAS AIR HARUS DILAKUKAN DENGAN PENGAWASAN GURU ATAU PELATIH YANG KOMPETEN.</b></p></main>`;scrollTo(0,0)};
+function start(){page(`<div class="center"><p><b>PJOK KELAS 5 · BAB 7</b></p><h1>AKTIVITAS PERMAINAN<br>DAN OLAHRAGA AIR</h1><p>Belajar mengenal air, keselamatan berenang, dan teknik dasar renang gaya dada.</p>${hero()}<p><br>${B('MULAI BELAJAR','home()','org')}</p><p>Dibuat oleh:<br><b>AHMAD SHOLEH, S.Pd.</b></p></div>`)}
+function home(){const n=Object.keys(P.done).length;page(`<h2>Daftar Pertemuan</h2><p>Progres: ${n}/4</p><progress max="4" value="${n}" style="width:100%"></progress>${PT.map((p,i)=>`<div class="box">${mini(i)}<h3>Pertemuan ${i+1}${P.done[i]?' ✓':''}: ${p.t}</h3><p>${p.g[0]}.${P.sk[i]!=null?' Skor latihan: '+P.sk[i]:''}</p>${B('PELAJARI',`open_(${i},0)`)}</div>`).join('')}<div class="row">${B('Asesmen Sumatif Bab 7','quiz(-1)','green')}${B('Rangkuman Bab 7','summary()','org')}${B('Reset progres','reset()','ghost')}</div><p>${P.sum!=null?'Skor asesmen: '+P.sum:''}</p>`)}
+let armed=0;function reset(){if(!armed){armed=1;alertBox('Tekan "Reset progres" sekali lagi untuk menghapus semua progres.');return}P={done:{},sk:{},sum:null};save();armed=0;home()}
+const alertBox=t=>$('main').insertAdjacentHTML('beforeend',`<p class="box warn">${t}</p>`);
+const NAMA=['Pengetahuan Awal','Tujuan','Materi','Amati dan Simulasi','Latihan','Rangkuman'];
+function open_(i,s){cur=i;const p=PT[i];if(s==4)return quiz(i);let h='';
+ if(s==0)h=p.w.map((w,j)=>`<div class="box"><p><b>${w[0]}</b></p><textarea id="a${j}" rows="2" style="width:100%" placeholder="Tulis dugaanmu"></textarea>${B('Kirim',`reply(${j})`,'sm')}<p id="t${j}"></p></div>`).join('');
+ if(s==1)h=L(p.g);
+ if(s==2)h=mini(i)+'<p>Perhatikan gerakannya, lalu baca.</p>'+p.m.map(m=>`<details class="box" open><summary><b>${m[0]}</b></summary>${L(m[1])}</details>`).join('')+'<p class="box warn">Tips: berlatihlah hanya bersama pengawas.</p>';
+ if(s==3)h=`<div class="sim">${scene()}<p id="cap" class="box" aria-live="polite"></p><div class="row center">${B('Sebelumnya','stop();go(step-1)','ghost sm')}${B('Berikutnya','stop();go(step+1)','ghost sm')}${B('Mulai','play()','sm')}${B('Jeda','stop()','org sm')}${B('Ulangi','stop();go(0)','ghost sm')}<label>Tempo <select onchange="speed=+this.value;stop()"><option value="2200">Lambat</option><option value="1400" selected>Sedang</option><option value="800">Cepat</option></select></label></div>${views()}</div>${i==0?pool():i==2?ask():i==3?order():''}`;
+ if(s==5)h=`<div class="box">${mini(i)}<p>${p.r}</p></div>${B('Tandai selesai',`P.done[${i}]=1;save();home()`,'green')}`;
+ page(`<p><b>Pertemuan ${i+1}: ${p.t}</b></p><div class="chips">${NAMA.map((n,j)=>`<button class="chip" ${j==s?'style="background:#1d5fd1;color:#fff"':''} onclick="open_(${i},${j})">${n}</button>`).join('')}</div><h2>${NAMA[s]}</h2>${h}<div class="row between">${s?B('SEBELUMNYA',`open_(${i},${s-1})`,'ghost'):'<span></span>'}${s<5?B('SELANJUTNYA',`open_(${i},${s+1})`):''}</div>`);
+ if(s==3){step=0;now=null;speed=1400;top_=i==1?1:0;yaw=1.5;go(0);play();$('.sim').scrollIntoView&&$('.sim').scrollIntoView()}}
+function reply(j){$('#t'+j).textContent=$('#a'+j).value.trim()?'Terima kasih sudah memprediksi. Bandingkan: '+PT[cur].w[j][1]:'Tulis dulu dugaanmu, ya.'}
+const say=(id,t)=>$('#'+id).textContent=t;
+const pool=()=>`<h3>Kenali kolam</h3><svg viewBox="0 0 400 150">${DEF}<path d="M10 30H390V140H230L170 90H10Z" fill="url(#w)"/><g fill="#fff" font-size="14"><text x="40" y="70">DANGKAL</text><text x="290" y="120">DALAM</text></g></svg><div class="row">${[['Area dangkal','Tempat pemula belajar bersama pengawas.'],['Area dalam','Hanya untuk yang mampu dan diizinkan.'],['Pelampung','Membantu tubuh mengapung.'],['Papan pelampung','Menopang tangan saat melatih kaki.'],['Tangga','Jalan masuk dan keluar kolam.'],['Peluit','Tanda dari guru atau petugas.']].map(o=>B(o[0],`say('obj','${o[1]}')`,'ghost sm')).join('')}</div><p id="obj" class="box">Pilih objek.</p><h3>Aman atau tidak?</h3>${[['Berlari di tepi kolam',0],['Turun lewat tangga',1],['Mendorong teman',0],['Melapor saat merasa kram',1]].map((x,j)=>`<div class="box"><p>${x[0]}</p>${['Tidak aman','Aman'].map((t,v)=>B(t,`say('s${j}','${v==x[1]?'Tepat!':'Coba pikirkan lagi.'}')`,'ghost sm')).join(' ')}<p id="s${j}"></p></div>`).join('')}`;
+const ask=()=>`<h3>Tantangan: kapan mengambil napas?</h3><div class="row">${['Saat lengan menarik','Saat lengan lurus','Saat meluncur'].map((t,j)=>B(t,`say('ch','${j?'Belum tepat. Amati tahap kepala terangkat.':'Benar! Kepala terangkat saat tarikan lengan.'}')`,'ghost sm')).join('')}</div><p id="ch"></p>`;
+let pick=[];const STEPS=['Meluncur','Tarik lengan dan ambil napas','Kembalikan lengan ke depan','Tendangan kaki'],IDX=[0,3,3,4];
+const order=()=>{pick=[];return `<h3>Susun urutan gerakan</h3><p>Ketuk kartu sesuai urutan.</p><div class="row">${mix([0,1,2,3]).map(k=>`<button class="box" style="max-width:160px" onclick="put(${k},this)"><svg viewBox="0 0 400 200">${swim([G,N,R,K][k],200,100,1.7,1.5,k==3?1:0)}</svg>${STEPS[k]}</button>`).join('')}</div><p id="or"></p>${B('Ulangi susunan','open_(3,3)','ghost sm')}`};
+function put(k,el){el.disabled=1;pick.push(k);say('or',pick.map((x,n)=>n+1+'. '+STEPS[x]).join(' → ')+(pick.length<4?'':pick.every((x,n)=>x==n)?'  Benar! Setelah tendangan, meluncur kembali.':'  Belum tepat. Urutan: meluncur, tarik-napas, lengan ke depan, tendang.'))}
+let S;
+function quiz(i){const list=i<0?mix(Q.flat()).slice(0,20):Q[i];S={i,list:list.map(x=>({...x,c:x.o[0],o:x.o.length>2?mix(x.o):['Benar','Salah']})),n:0,ans:[]};soal()}
+function soal(){const x=S.list[S.n];page(`<h2>${S.i<0?'Asesmen Sumatif':'Latihan Pertemuan '+(S.i+1)}</h2><p>Soal ${S.n+1} dari ${S.list.length}</p><progress max="${S.list.length}" value="${S.n+1}" style="width:100%"></progress><div class="box"><p><b>${x.q}</b></p>${x.o.map((o,j)=>`<p><button class="btn ghost op" onclick="jawab(${j})">${'ABCD'[j]}. ${o}</button></p>`).join('')}<div id="fb"></div></div>`)}
+function jawab(j){const x=S.list[S.n],ok=x.o[j]==x.c;S.ans.push(ok);document.querySelectorAll('.op').forEach(b=>b.disabled=1);$('#fb').innerHTML=`<p><b>${ok?'✓ Benar!':'✗ Salah. Jawaban: '+x.c}</b> ${x.e}</p>${B(S.n+1<S.list.length?'Soal berikutnya':'Lihat hasil','S.n++;S.n<S.list.length?soal():hasil()')}`}
+function hasil(){const b=S.ans.filter(Boolean).length,n=S.list.length,v=Math.round(b/n*100);if(S.i<0)P.sum=v;else P.sk[S.i]=v;save();page(`<div class="center"><h2>Skor: ${v}</h2><p>Benar ${b} · Salah ${n-b}</p><p>${v>=80?'Hebat, pertahankan!':'Ayo pelajari lagi, kamu pasti bisa!'}</p></div>${S.i<0?S.list.map((x,k)=>`<div class="box"><p>${k+1}. ${x.q} ${S.ans[k]?'✓':'✗'}</p><p>Jawaban: ${x.c}. ${x.e}</p></div>`).join(''):''}<div class="row center">${B('Ulangi',`quiz(${S.i})`,'org')}${S.i<0?B('Halaman utama','home()'):B('Kembali ke materi',`open_(${S.i},2)`)+B('Rangkuman',`open_(${S.i},5)`,'green')}</div>`)}
+const summary=()=>page(`<h2>Rangkuman Bab 7</h2>${PT.map((p,i)=>`<div class="box">${mini(i)}<h3>${p.t}</h3><p>${p.r}</p></div>`).join('')}`);
+requestAnimationFrame(loop);start();
+</script></body></html>
